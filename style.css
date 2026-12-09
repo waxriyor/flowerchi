@@ -1,0 +1,1123 @@
+/* =========================================================
+   9-QADAM: SHRIFTLAR VA VIDEO RANG UYG'UNLIGI (AMBER / GOLD / DARK)
+   ========================================================= */
+:root {
+  --bg-deep: #0b0806;
+  --text-light: #fbf5ec;
+  --text-muted: rgba(251, 245, 236, 0.76);
+  --gold-primary: #e3b772;
+  --gold-bright: #f5d393;
+  --amber-glow: rgba(227, 183, 114, 0.25);
+  --glass-surface: rgba(24, 17, 12, 0.48);
+  --glass-border: rgba(235, 198, 138, 0.24);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Alex Brush', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-light);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   2-QADAM: VIDEO ORQA FON
+   ========================================================= */
+.video-bg-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(22, 15, 10, 0.45) 0%,
+    rgba(10, 7, 5, 0.86) 100%
+  );
+}
+
+/* =========================================================
+   7-QADAM: SHAFFOF BO'LUVCHI IKONKA VA BOX ANIMATSIYALARI
+   ========================================================= */
+@keyframes iconTransparencyPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.95);
+  }
+}
+
+.icon-fade-anim {
+  transition: opacity 0.35s ease, transform 0.35s ease, color 0.35s ease;
+}
+
+.icon-fade-anim:hover {
+  opacity: 0.55;
+  transform: translateY(-2px) scale(1.06);
+  color: var(--gold-bright);
+}
+
+.card-top-badge .icon-fade-anim,
+.lang-globe-icon {
+  animation: iconTransparencyPulse 3.4s ease-in-out infinite;
+}
+
+/* Scroll Reveal Box Animatsiyasi */
+.reveal-box {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Blur 25px Glass Box */
+.glass-box {
+  background: var(--glass-surface);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   1-QADAM: HEADER, LOGO VA ANIMATSIYALI QIDIRUV
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 18px 0;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(14, 10, 7, 0.78);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(227, 183, 114, 0.16);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-light);
+}
+
+.logo-frame {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(227, 183, 114, 0.12);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.gold-dot {
+  color: var(--gold-primary);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold-bright);
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  min-width: 195px;
+  list-style: none;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(18, 13, 9, 0.92);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.25s ease;
+}
+
+.dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-menu a:hover {
+  background: rgba(227, 183, 114, 0.16);
+  color: var(--gold-bright);
+}
+
+/* Navbar Actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icon-btn {
+  background: rgba(227, 183, 114, 0.1);
+  border: 1px solid rgba(227, 183, 114, 0.22);
+  color: var(--text-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--gold-primary);
+  color: #140e09;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* QIDIRUV ANIMATSIYASI (Slide + Fade + Scale) */
+.search-drawer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-12px) scale(0.98);
+  pointer-events: none;
+  transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease,
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              margin-top 0.35s ease;
+}
+
+.search-drawer.open {
+  max-height: 90px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  margin-top: 14px;
+}
+
+.search-drawer-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 18px;
+}
+
+.search-inner-icon {
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.search-drawer-inner input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-drawer-inner input::placeholder {
+  color: rgba(251, 245, 236, 0.55);
+}
+
+.search-close-btn {
+  background: none;
+  border: none;
+  color: var(--gold-primary);
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* =========================================================
+   HERO SECTION & 9-QADAM SHRIFTLAR
+   ========================================================= */
+.hero-section {
+  padding: 72px 0 64px;
+  max-width: 740px;
+}
+
+.eyebrow-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold-primary);
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 600;
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.calligraphy-accent {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(3.4rem, 7.5vw, 6.2rem);
+  font-weight: 400;
+  color: var(--gold-bright);
+  text-shadow: 0 6px 26px rgba(227, 183, 114, 0.35);
+  line-height: 0.95;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin-bottom: 32px;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 30px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+  color: #150e08;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px var(--amber-glow);
+}
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-glass:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+}
+
+/* =========================================================
+   SECTION HEADERS
+   ========================================================= */
+.section-header {
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  color: var(--gold-primary);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+/* =========================================================
+   3-QADAM: ATIRLAR TURI (BLUR 25px BOXLAR)
+   ========================================================= */
+.types-section {
+  padding: 40px 0 80px;
+}
+
+.perfume-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.perfume-card {
+  border-radius: 34px;
+  padding: 24px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.perfume-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold-primary);
+}
+
+.card-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(227, 183, 114, 0.12);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.perfume-img-slot {
+  height: 220px;
+  margin: 18px 0;
+  border-radius: 22px;
+  border: 1px dashed rgba(227, 183, 114, 0.24);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.perfume-img-slot img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+
+.perfume-name {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  margin-bottom: 10px;
+}
+
+.perfume-notes {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.perfume-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.perfume-price {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.perfume-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-outline-sm {
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-sm:hover {
+  background: var(--gold-primary);
+  color: #140e09;
+  border-color: var(--gold-primary);
+}
+
+.btn-icon-cart {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(227, 183, 114, 0.12);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* =========================================================
+   5-QADAM: PARFUME KARUSEL BOX
+   ========================================================= */
+.carousel-section {
+  padding: 30px 0 80px;
+}
+
+.carousel-showcase {
+  border-radius: 44px;
+  padding: 40px 48px;
+  display: grid;
+  align-items: center;
+  gap: 36px;
+}
+
+.carousel-media-stage {
+  position: relative;
+  height: 330px;
+  border-radius: 28px;
+  border: 1px dashed rgba(227, 183, 114, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carousel-slide-img {
+  position: absolute;
+  max-width: 88%;
+  max-height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.65));
+  opacity: 0;
+  transform: translateX(32px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-slide-img.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+
+.carousel-details {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-details.switching {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.carousel-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-primary);
+  margin-bottom: 10px;
+}
+
+.carousel-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  margin-bottom: 14px;
+}
+
+.carousel-desc {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  max-width: 500px;
+}
+
+.carousel-price {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 24px;
+}
+
+.carousel-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.carousel-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.carousel-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.carousel-counter {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.carousel-counter strong {
+  color: var(--gold-bright);
+  font-size: 1.1rem;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.c-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  border: none;
+  background: rgba(251, 245, 236, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.c-dot.active {
+  width: 26px;
+  background: var(--gold-primary);
+}
+
+/* =========================================================
+   4-QADAM: MIJOZLAR FIKRI (4 TA BOX)
+   ========================================================= */
+.reviews-section {
+  padding: 20px 0 90px;
+}
+
+.reviews-grid-4 {
+  display: grid;
+  gap: 24px;
+}
+
+.review-item {
+  border-radius: 30px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.review-item:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-primary);
+}
+
+.review-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-slot {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-primary);
+  background: rgba(227, 183, 114, 0.14);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.review-person h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.star-row {
+  color: var(--gold-primary);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.review-item p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   6-QADAM: FOOTER & PASTKI TIL IKONKALARI
+   ========================================================= */
+.site-footer {
+  background: #0e0a07;
+  border-top: 1px solid rgba(227, 183, 114, 0.16);
+  padding: 60px 0 36px;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.footer-about {
+  margin: 16px 0 24px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 340px;
+}
+
+.social-apps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.84rem;
+}
+
+.footer-col h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+  margin-bottom: 18px;
+}
+
+.footer-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--gold-bright);
+}
+
+.footer-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-primary);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.footer-news-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.footer-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-form input {
+  flex: 1;
+  min-width: 190px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+/* Pastki Til Almashtirgich Ikonkalari */
+.footer-bottom-bar {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lang-globe-icon {
+  color: var(--gold-primary);
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.lang-icon-btn:hover {
+  color: var(--text-light);
+}
+
+.lang-icon-btn.active {
+  background: var(--gold-primary);
+  color: #140e09;
+}
+
+.copyright {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  background: rgba(22, 16, 11, 0.94);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--gold-primary);
+  color: var(--text-light);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 1200;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   8-QADAM: MOBILE-FIRST (min-width) VA DESKTOP-FIRST (max-width)
+   ========================================================= */
+
+/* --- MOBILE-FIRST BAZA (320px dan boshlab) --- */
+@media (min-width: 320px) {
+  .container {
+    width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .perfume-grid,
+  .reviews-grid-4,
+  .carousel-showcase,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- MOBILE / SMARTPHONE (768px gacha: Navbar pastdan ikonka ko'rinishida) --- */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 92px;
+  }
+
+  .nav-links {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 999;
+    justify-content: space-around;
+    gap: 4px;
+    padding: 8px 6px;
+    border-radius: 24px;
+    background: rgba(16, 11, 8, 0.92);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+
+  .nav-links > li {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-links .nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 6px 4px;
+    border-radius: 14px;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+
+  .nav-links .nav-link.active {
+    background: rgba(227, 183, 114, 0.18);
+    color: var(--gold-bright);
+  }
+
+  .caret-icon {
+    display: none;
+  }
+
+  .nav-links .dropdown-menu {
+    top: auto;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .carousel-showcase {
+    padding: 26px 20px;
+    border-radius: 30px;
+  }
+
+  .carousel-media-stage {
+    height: 230px;
+  }
+
+  .toast-msg {
+    bottom: 92px;
+    left: 16px;
+    right: 16px;
+  }
+}
+
+/* --- TABLET VA DESKTOP-FIRST (769px dan katta ekranlar) --- */
+@media (min-width: 769px) {
+  .container {
+    padding-left: 52px;
+    padding-right: 52px;
+  }
+
+  .nav-icon {
+    display: none;
+  }
+
+  .perfume-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .carousel-showcase {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .reviews-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr 0.85fr 1.1fr;
+  }
+}
+
+/* --- KATTA PC EKRANLAR (1140px dan katta) --- */
+@media (min-width: 1140px) {
+  .container {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .reviews-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --- DESKTOP-FIRST O'RTA EKRANLAR (1139px gacha) --- */
+@media (max-width: 1139px) and (min-width: 769px) {
+  .perfume-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* =========================================================
+   PARFUME RASMLARI ORQA FONINI YASHIRISH (QORA/TO'Q FON UCHUN)
+   ========================================================= */
+.perfume-img-slot,
+.carousel-media-stage {
+  border: none;
+  background: transparent;
+}
+
+.perfume-img-slot img,
+.carousel-slide-img {
+  mix-blend-mode: screen;
+  filter: contrast(1.15) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}

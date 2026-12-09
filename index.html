@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parfume. — Luxury Fragrance House</title>
+  <!-- Google Fonts: Inter + Hashamatli Parfume sarlavhalari uchun Cormorant Garamond & Alex Brush -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    
+  <!-- =========================================================
+       2-QADAM: ORQA FON VIDEOSI (Sayt yopilgunga qadar uzluksiz)
+       ========================================================= -->
+  <div class="video-bg-wrapper" aria-hidden="true">
+    <!-- VIDEO MANZILINI SHU YERGA KIRITING (masalan: video_1.mp4 yoki URL) -->
+    <video class="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="img/lv.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- =========================================================
+       1-QADAM: HEADER & NAVBAR (Parfume + URL Logo + Animatsiyali Qidiruv)
+       ========================================================= -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Asosiy navigatsiya">
+      <!-- Brand Logo (URL orqali rasm chaqirish joyi) -->
+      <a href="#home" class="brand-logo">
+        <span class="logo-frame">
+          <!-- LOGOTIP URL MANZILINI src="" ICHIGA YOZING -->
+          <img src="img/Без названия.jpg" alt="Parfume Logo" class="logo-img" />
+        </span>
+        <span class="brand-name">Parfume<span class="gold-dot">.</span></span>
+      </a>
+
+      <!-- Navigation Links (Desktopda tepada, Mobile-First da pastda ikonka ko'rinishida) -->
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <a href="#home" class="nav-link active">
+            <svg class="nav-icon icon-fade-anim" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+            <span data-i18n="nav_home">Bosh sahifa</span>
+          </a>
+        </li>
+
+        <li class="dropdown" id="perfumeDropdown">
+          <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">
+            <svg class="nav-icon icon-fade-anim" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="3" rx="1" />
+              <path d="M10 5h4v2h-4z" />
+              <rect x="6" y="7" width="12" height="14" rx="4" />
+              <path d="M9 13h6" />
+            </svg>
+            <span data-i18n="nav_types">Atir turlari</span>
+            <svg class="caret-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="#types" data-i18n="type_oud">Oud & Sharqona</a></li>
+            <li><a href="#types" data-i18n="type_floral">Gullik & Nafis</a></li>
+            <li><a href="#types" data-i18n="type_woody">Yog‘ochli & Amber</a></li>
+            <li><a href="#carousel" data-i18n="type_unisex">Unisex Kolleksiya</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#reviews" class="nav-link">
+            <svg class="nav-icon icon-fade-anim" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l2.6 6.2L21 9l-4.8 4.4L17.5 20 12 16.7 6.5 20l1.3-6.6L3 9l6.4-.8L12 2z" />
+            </svg>
+            <span data-i18n="nav_reviews">Fikrlar</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#carousel" class="nav-link">
+            <svg class="nav-icon icon-fade-anim" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 12h8M12 8l4 4-4 4" />
+            </svg>
+            <span data-i18n="nav_collection">Kolleksiya</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#contact" class="nav-link">
+            <svg class="nav-icon icon-fade-anim" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span data-i18n="nav_contact">Aloqa</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Navbar Action Buttons -->
+      <div class="nav-actions">
+        <!-- Qidiruv tugmasi -->
+        <button type="button" class="icon-btn icon-fade-anim" id="searchToggle" aria-label="Qidiruv" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+
+        <!-- Savatcha tugmasi -->
+        <button type="button" class="icon-btn cart-btn icon-fade-anim" id="cartBtn" aria-label="Savatcha">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ANIMATSIYALI QIDIRUV PANELI -->
+    <div class="search-drawer container" id="searchDrawer" aria-hidden="true">
+      <div class="search-drawer-inner glass-box">
+        <svg class="search-inner-icon icon-fade-anim" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="search" id="searchInput" placeholder="Atir nomini yoki iforini qidiring..." aria-label="Atir qidirish" />
+        <button type="button" class="search-close-btn" id="searchClose" aria-label="Yopish">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN SEMANTIC CONTENT
+       ========================================================= -->
+  <main id="home" class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section reveal-box">
+      <div class="hero-copy">
+        <span class="eyebrow-tag" data-i18n="hero_badge">EXCLUSIVE FRAGRANCE HOUSE</span>
+        <h1 class="hero-title">
+          <span class="calligraphy-accent">Numen</span>
+          <span data-i18n="hero_heading">Oltin Sahro Ifori</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_desc">
+          Issiq amber, noyob ud yog‘ochi va nozik gullar uyg‘unligida yaratilgan mualliflik parfyumlari kolleksiyasi.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#types" class="btn-gold" data-i18n="btn_explore">Kolleksiyani ko‘rish</a>
+          <a href="#carousel" class="btn-glass" data-i18n="btn_discover">Top atirlar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3-QADAM: ATIRLAR TURI HAQIDA BLURLI BOXLAR
+         ========================================================= -->
+    <section class="types-section" id="types">
+      <header class="section-header reveal-box">
+        <span class="section-kicker">PARFUME COLLECTION</span>
+        <h2 class="section-title" data-i18n="sec_types_title">Atirlar Turi</h2>
+      </header>
+
+      <div class="perfume-grid">
+        <!-- 1-ATIR BOX -->
+        <article class="glass-box perfume-card reveal-box" data-perfume="Ombre Nomade Royal">
+          <div class="card-top-badge">
+            <svg class="icon-fade-anim" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l2.4 5.8L20 9l-4.2 4 1 6L12 16l-4.8 3 1-6L4 9l5.6-1.2L12 2z" />
+            </svg>
+            <span>EDP • 100 ml</span>
+          </div>
+
+          <!-- =====================================================
+               1-ATIR RASMINI O'ZINGIZ SHU YERGA JOYLASHTIRING (src="")
+               ===================================================== -->
+          <div class="perfume-img-slot">
+            <img src="img/1.png" alt="Ombre Nomade Royal" />
+          </div>
+
+          <div class="perfume-info">
+            <h3 class="perfume-name">Ombre Nomade Royal</h3>
+            <p class="perfume-notes" data-i18n="card1_desc">
+              Qora ud yog‘ochi, tutunli ladan va iliq amber notalari bilan uzoq saqlanuvchi kechki ifor.
+            </p>
+            <div class="perfume-meta-row">
+              <span class="perfume-price">$185</span>
+              <div class="perfume-card-actions">
+                <button type="button" class="btn-outline-sm quick-view-btn" data-title="Ombre Nomade Royal" data-i18n="btn_details">Batafsil</button>
+                <button type="button" class="btn-icon-cart add-to-cart icon-fade-anim" data-name="Ombre Nomade Royal" aria-label="Savatchaga qo'shish">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2-ATIR BOX -->
+        <article class="glass-box perfume-card reveal-box" data-perfume="Amber Velours">
+          <div class="card-top-badge">
+            <svg class="icon-fade-anim" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2" />
+            </svg>
+            <span>EXTRAIT • 75 ml</span>
+          </div>
+
+          <!-- =====================================================
+               2-ATIR RASMINI O'ZINGIZ SHU YERGA JOYLASHTIRING (src="")
+               ===================================================== -->
+          <div class="perfume-img-slot">
+            <img src="img/2.png" alt="Amber Velours" />
+          </div>
+
+          <div class="perfume-info">
+            <h3 class="perfume-name">Amber Velours</h3>
+            <p class="perfume-notes" data-i18n="card2_desc">
+              Madagaskar vanili, za’faron va baxmal mushk uyg‘unligidagi nafis va iliq shleyf.
+            </p>
+            <div class="perfume-meta-row">
+              <span class="perfume-price">$160</span>
+              <div class="perfume-card-actions">
+                <button type="button" class="btn-outline-sm quick-view-btn" data-title="Amber Velours" data-i18n="btn_details">Batafsil</button>
+                <button type="button" class="btn-icon-cart add-to-cart icon-fade-anim" data-name="Amber Velours" aria-label="Savatchaga qo'shish">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3-ATIR BOX -->
+        <article class="glass-box perfume-card reveal-box" data-perfume="Santal Dune">
+          <div class="card-top-badge">
+            <svg class="icon-fade-anim" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+            <span>UNISEX • 100 ml</span>
+          </div>
+
+          <!-- =====================================================
+               3-ATIR RASMINI O'ZINGIZ SHU YERGA JOYLASHTIRING (src="")
+               ===================================================== -->
+          <div class="perfume-img-slot">
+            <img src="img/3.png" alt="Santal Dune" />
+          </div>
+
+          <div class="perfume-info">
+            <h3 class="perfume-name">Santal Dune</h3>
+            <p class="perfume-notes" data-i18n="card3_desc">
+              Oq sandal daraxti, kardamon va bergamotning kunduzgi sokin va jozibador uyg‘unligi.
+            </p>
+            <div class="perfume-meta-row">
+              <span class="perfume-price">$145</span>
+              <div class="perfume-card-actions">
+                <button type="button" class="btn-outline-sm quick-view-btn" data-title="Santal Dune" data-i18n="btn_details">Batafsil</button>
+                <button type="button" class="btn-icon-cart add-to-cart icon-fade-anim" data-name="Santal Dune" aria-label="Savatchaga qo'shish">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5-QADAM: KARUSEL TEGLARI ASOSIDA ISHLAYDIGAN PARFUME BOX
+         ========================================================= -->
+    <section class="carousel-section" id="carousel">
+      <header class="section-header reveal-box">
+        <span class="section-kicker">SIGNATURE SERIES</span>
+        <h2 class="section-title" data-i18n="sec_carousel_title">Maxsus Parfume Kolleksiyasi</h2>
+      </header>
+
+      <article class="glass-box carousel-showcase reveal-box">
+        <!-- =======================================================
+             KARUSEL ICHIDAGI PARFUME RASMLARINI O'ZINGIZ QO'YING (4 ta)
+             ======================================================= -->
+        <div class="carousel-media-stage">
+          <!-- 1-PARFUME RASMI -->
+          <img src="img/81e905ba-18fd-483c-8aba-bc9f36b130f0.png" alt="Numen Noir" class="carousel-slide-img active" data-slide="0" />
+          <!-- 2-PARFUME RASMI -->
+          <img src="img/8a214bf6-5436-463d-ac18-84132911c975.png" alt="Sahara Gold" class="carousel-slide-img" data-slide="1" />
+          <!-- 3-PARFUME RASMI -->
+          <img src="img/beb1f2b9-ad0e-439d-8877-5c4dd58fe01a.png" alt="Rose Damascena" class="carousel-slide-img" data-slide="2" />
+          <!-- 4-PARFUME RASMI -->
+          <img src="img/d59967c2-bc72-46ce-869f-c5240d0b26d1.png" alt="Oud Imperial" class="carousel-slide-img" data-slide="3" />
+        </div>
+
+        <div class="carousel-details" id="carouselDetails">
+          <span class="carousel-tag" id="carouselTag">LIMITED EDITION</span>
+          <h3 class="perfume-name carousel-title" id="carouselTitle">Numen Noir</h3>
+          <p class="carousel-desc" id="carouselDesc">
+            Tungi sahro shabadasi va qimmatbaho ud essensiyasidan ilhomlangan chuqur va jozibador kompozitsiya.
+          </p>
+          <div class="carousel-price" id="carouselPrice">$210</div>
+
+          <div class="carousel-footer-bar">
+            <button type="button" class="btn-gold add-to-cart" id="carouselBuyBtn" data-name="Numen Noir" data-i18n="btn_buy">
+              Savatchaga qo‘shish
+            </button>
+
+            <div class="carousel-nav-controls" aria-label="Parfume karusel boshqaruvi">
+              <button type="button" class="carousel-arrow-btn icon-fade-anim" id="carouselPrev" aria-label="Oldingi parfyum">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <span class="carousel-counter">
+                <strong id="carouselCurrent">01</strong> / <span id="carouselTotal">04</span>
+              </span>
+              <button type="button" class="carousel-arrow-btn icon-fade-anim" id="carouselNext" aria-label="Keyingi parfyum">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Karusel indikator nuqtalari -->
+          <div class="carousel-dots" role="tablist" aria-label="Parfyum slaydlari">
+            <button type="button" class="c-dot active" data-slide="0" aria-label="1-slayd"></button>
+            <button type="button" class="c-dot" data-slide="1" aria-label="2-slayd"></button>
+            <button type="button" class="c-dot" data-slide="2" aria-label="3-slayd"></button>
+            <button type="button" class="c-dot" data-slide="3" aria-label="4-slayd"></button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         4-QADAM: MIJOZLAR FIKRI (4 TA MIJOZ + AVATAR JOYLARI)
+         ========================================================= -->
+    <section class="reviews-section" id="reviews">
+      <header class="section-header reveal-box">
+        <span class="section-kicker">TESTIMONIALS</span>
+        <h2 class="section-title" data-i18n="sec_reviews_title">Mijozlar Fikri</h2>
+      </header>
+
+      <div class="reviews-grid-4">
+        <!-- 1-MIJOZ -->
+        <article class="glass-box review-item reveal-box">
+          <div class="review-person">
+            <!-- 1-MIJOZ AVATARI UCHUN RASM JOYI (src="" ga qo'ying) -->
+            <div class="avatar-slot">
+              <img src="img/5556499.png" alt="Madina Karimova" />
+            </div>
+            <div>
+              <h3>Madina Karimova</h3>
+              <div class="star-row" aria-label="5 yulduz">★★★★★</div>
+            </div>
+          </div>
+          <p data-i18n="rev1_text">
+            “Numen Noir ifori kun bo‘yi saqlanib turadi. Qadoqlanishi ham juda hashamatli, sovg‘a uchun eng zo‘r tanlov.”
+          </p>
+        </article>
+
+        <!-- 2-MIJOZ -->
+        <article class="glass-box review-item reveal-box">
+          <div class="review-person">
+            <!-- 2-MIJOZ AVATARI UCHUN RASM JOYI (src="" ga qo'ying) -->
+            <div class="avatar-slot">
+              <img src="img/a.jpg" alt="Jasur Alimov" />
+            </div>
+            <div>
+              <h3>Jasur Alimov</h3>
+              <div class="star-row" aria-label="5 yulduz">★★★★★</div>
+            </div>
+          </div>
+          <p data-i18n="rev2_text">
+            “Ombre Nomade Royal menga juda yoqdi. Yog‘ochli va amber notalari o‘ta did bilan uyg‘unlashtirilgan.”
+          </p>
+        </article>
+
+        <!-- 3-MIJOZ -->
+        <article class="glass-box review-item reveal-box">
+          <div class="review-person">
+            <!-- 3-MIJOZ AVATARI UCHUN RASM JOYI (src="" ga qo'ying) -->
+            <div class="avatar-slot">
+              <img src="img/33.png" alt="Nilufar Rustamova" />
+            </div>
+            <div>
+              <h3>Nilufar Rustamova</h3>
+              <div class="star-row" aria-label="5 yulduz">★★★★★</div>
+            </div>
+          </div>
+          <p data-i18n="rev3_text">
+            “Amber Velours kundalik foydalanish uchun nihoyatda mayin va yoqimli. Yetkazib berish ham juda tez bo‘ldi.”
+          </p>
+        </article>
+
+        <!-- 4-MIJOZ -->
+        <article class="glass-box review-item reveal-box">
+          <div class="review-person">
+            <!-- 4-MIJOZ AVATARI UCHUN RASM JOYI (src="" ga qo'ying) -->
+            <div class="avatar-slot">
+              <img src="img/pngtree-vector-avatar-icon-png-image_695765.jpg" alt="Sardor Tursunov" />
+            </div>
+            <div>
+              <h3>Sardor Tursunov</h3>
+              <div class="star-row" aria-label="5 yulduz">★★★★★</div>
+            </div>
+          </div>
+          <p data-i18n="rev4_text">
+            “Santal Dune unisex atirini oldim — ham ishxonada, ham kechki uchrashuvlarda o‘ziga xos taassurot qoldiradi.”
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       6-QADAM: FOOTER (Aloqa ilovalari, Email va Pastki Til Ikonkalari)
+       ========================================================= -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <!-- 1-ustun: Brand va aloqa ilovalari -->
+      <div class="footer-col">
+        <a href="#home" class="brand-logo footer-brand">
+          <span class="brand-name">Parfume<span class="gold-dot">.</span></span>
+        </a>
+        <p class="footer-about" data-i18n="footer_about">
+          Sharqona hashamat va zamonaviy parfyumeriya san’ati uyg‘unligi. Har bir tomchida o‘ziga xos xarakter.
+        </p>
+
+        <!-- Aloqa ilovalari (Telegram, Instagram, WhatsApp) -->
+        <div class="social-apps" aria-label="Aloqa ilovalari">
+          <a href="https://t.me/" target="_blank" rel="noopener" class="app-icon-link icon-fade-anim" aria-label="Telegram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 3L3 10.5l6.5 2.5L18 7l-6.5 7.5 7.5 5.5L21 3z" />
+            </svg>
+            <span>Telegram</span>
+          </a>
+
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="app-icon-link icon-fade-anim" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://wa.me/" target="_blank" rel="noopener" class="app-icon-link icon-fade-anim" aria-label="WhatsApp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2-ustun: Tezkor havolalar va Email pochta -->
+      <div class="footer-col">
+        <h3 data-i18n="footer_links_title">Tezkor havolalar</h3>
+        <ul class="footer-nav">
+          <li><a href="#home" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li><a href="#types" data-i18n="nav_types">Atir turlari</a></li>
+          <li><a href="#carousel" data-i18n="nav_collection">Kolleksiya</a></li>
+          <li><a href="#reviews" data-i18n="nav_reviews">Fikrlar</a></li>
+        </ul>
+
+        <!-- Email pochta -->
+        <a href="mailto:info@parfume.uz" class="footer-email icon-fade-anim">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <polyline points="3 7 12 13 21 7" />
+          </svg>
+          <span>info@parfume.uz</span>
+        </a>
+      </div>
+
+      <!-- 3-ustun: Obuna formasi -->
+      <div class="footer-col">
+        <h3 data-i18n="footer_news_title">Yangiliklarga obuna bo‘ling</h3>
+        <p class="footer-news-desc" data-i18n="footer_news_desc">
+          Yangi kolleksiyalar va maxsus takliflardan birinchi bo‘lib xabardor bo‘ling.
+        </p>
+        <form class="footer-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Email pochtangiz..." aria-label="Email pochta" required />
+          <button type="submit" class="btn-gold" data-i18n="btn_subscribe">Yuborish</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PASTKI QISM: Til almashtirish ikonkalari (UZ | EN | RU) + Copyright -->
+    <div class="container footer-bottom-bar">
+      <div class="footer-lang-switcher" role="group" aria-label="Tilni tanlash">
+        <span class="lang-globe-icon icon-fade-anim" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </span>
+
+        <button type="button" class="lang-icon-btn active" data-lang="uz" title="O'zbek tili">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 12h8" />
+          </svg>
+          <span>UZ</span>
+        </button>
+
+        <button type="button" class="lang-icon-btn" data-lang="en" title="English">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v8" />
+          </svg>
+          <span>EN</span>
+        </button>
+
+        <button type="button" class="lang-icon-btn" data-lang="ru" title="Русский язык">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9 9l6 6M15 9l-6 6" />
+          </svg>
+          <span>RU</span>
+        </button>
+      </div>
+
+      <p class="copyright" data-i18n="footer_copy">© 2026 Parfume. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <!-- Toast bildirishnoma -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+<!-- MO'YLANGAN VIDEO UZLUKSIZLIK TEGI SHU YERGA -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const bgVideo = document.querySelector('.bg-video');
+      if (!bgVideo) return;
+
+      bgVideo.loop = true;
+      bgVideo.muted = true;
+      bgVideo.playsInline = true;
+
+      const safeRestart = () => {
+        try {
+          bgVideo.currentTime = 0;
+          const playPromise = bgVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } catch (err) {}
+      };
+
+      bgVideo.addEventListener('timeupdate', () => {
+        if (bgVideo.duration && bgVideo.currentTime >= bgVideo.duration - 0.35) {
+          safeRestart();
+        }
+      });
+
+      bgVideo.addEventListener('ended', safeRestart);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && bgVideo.paused) {
+          bgVideo.play().catch(() => {});
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
